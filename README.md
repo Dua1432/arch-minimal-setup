@@ -64,6 +64,10 @@ Copy and paste this single line in your Arch TTY (as your **regular user**, not 
 curl -fsSL https://raw.githubusercontent.com/Dua1432/arch-minimal-setup/refs/heads/main/arch-minimal-setup.sh -o setup.sh && bash setup.sh
 ```
 
+
+> **⚠️ Important:** Run `bash setup.sh` (NOT `sudo bash setup.sh`). The script uses `sudo` internally where needed. Running it as root will break `makepkg` (yay install) and user-level configs.
+
+
 ---
 
 ## ⚠️ Disclaimer
