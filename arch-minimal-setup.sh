@@ -121,8 +121,8 @@ fi
 # 9. Media codecs + latest Python (for TTS) + Telegram
 sudo pacman -S --needed --noconfirm python python-pip ffmpeg gst-plugins-bad gst-plugins-ugly gst-libav telegram-desktop
 
-# 9.4 Shotcut: install (VA-API drivers Step 8 mein already hain)
-sudo pacman -S --needed --noconfirm shotcut
+# 9.4 Shotcut + Audacity 3.7.9 (Macros support): VA-API drivers already installed in Step 8
+sudo pacman -S --needed --noconfirm shotcut audacity
 
 # 9.5 KDE utilities: screenshot, system monitor, archive, image viewer, video thumbnails, display settings
 # (--noconfirm auto-selects the default provider, so no manual prompt input is needed)
