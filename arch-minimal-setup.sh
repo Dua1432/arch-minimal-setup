@@ -74,6 +74,8 @@ mods = "Shift"
 action = "Paste"
 [font]
 size = 12.0
+[font.normal]
+family = "JetBrainsMono Nerd Font"
 [window]
 dimensions = { columns = 160, lines = 45 }
 EOF
@@ -82,6 +84,7 @@ sudo chown -R huzidua:huzidua /home/huzidua/.config/alacritty
 mkdir -p /home/huzidua/.config/kitty
 cat << 'EOF' > /home/huzidua/.config/kitty/kitty.conf
 font_size 12.0
+font_family JetBrainsMono Nerd Font
 initial_window_width 160c
 initial_window_height 45c
 map shift+c copy_to_clipboard
@@ -121,7 +124,7 @@ done
 sudo alsactl store
 sudo systemctl enable alsa-restore.service 2>/dev/null || true
 # 9.7 GTK window buttons + Breeze theme
-sudo pacman -S --needed --noconfirm kde-gtk-config breeze-gtk
+sudo pacman -S --needed --noconfirm kde-gtk-config breeze-gtk noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu inter-font ttf-jetbrains-mono-nerd
 # 9.8 Chrome system titlebar
 pkill -TERM -f '^/opt/google/chrome/chrome --' 2>/dev/null || true
 sleep 2
