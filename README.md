@@ -26,7 +26,7 @@ A fully automated, highly optimized setup script for a fresh **Arch Linux minima
   - Sudo rights granted via a **validated drop-in** (`/etc/sudoers.d/` + `visudo -c`) instead of risky direct edits.
 - **🧠 Safe & Idempotent:** Swap creation is re-run safe and **filesystem-aware (ext4 + Btrfs)**; CPU microcode is regenerated on GRUB systems; DNS only touches real network connections.
 - **🧹 Auto-Cleanup:** Clears pacman cache and enables `fstrim.timer` for SSD health before rebooting.
-- - **🎨 Yaru Icons:** Pre-configured with beautiful Yaru-dark icon theme across the entire Plasma desktop (Dolphin, panels, system settings, all apps). Theme remains Breeze for stability.
+- **🎨 Yaru Icons:** Pre-configured with beautiful Yaru-dark icon theme across the entire Plasma desktop (Dolphin, panels, system settings, all apps). Theme remains Breeze for stability.
 
 ---
 
