@@ -26,6 +26,7 @@ A fully automated, highly optimized setup script for a fresh **Arch Linux minima
   - Sudo rights granted via a **validated drop-in** (`/etc/sudoers.d/` + `visudo -c`) instead of risky direct edits.
 - **🧠 Safe & Idempotent:** Swap creation is re-run safe and **filesystem-aware (ext4 + Btrfs)**; CPU microcode is regenerated on GRUB systems; DNS only touches real network connections.
 - **🧹 Auto-Cleanup:** Clears pacman cache and enables `fstrim.timer` for SSD health before rebooting.
+- - **🎨 Yaru Icons:** Pre-configured with beautiful Yaru-dark icon theme across the entire Plasma desktop (Dolphin, panels, system settings, all apps). Theme remains Breeze for stability.
 
 ---
 
@@ -39,6 +40,7 @@ A comprehensive suite of essential and native KDE applications:
 - **Media & Audio:** `ffmpeg`, `mpv` (GPU-configured), `shotcut`, `audacity`, `gst-plugins-bad`, `gst-plugins-ugly`, `gst-libav`, `alsa-utils`, `sof-firmware`, `alsa-firmware`
 - **Graphics:** `mesa`, `vulkan-intel`, `intel-media-driver`, `libva-intel-driver`, `libva-utils`
 - **Utilities:** `git`, `curl`, `ufw`, `base-devel`, `intel-ucode`, `fuse2`, `gthumb`, `ffmpegthumbs`
+- **Fonts & Icons:** `inter-font`, `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-emoji`, `noto-fonts-cjk`, `ttf-dejavu`, `yaru-icons-theme` (AUR)
 - **AUR:** `yay-bin`, `auto-cpufreq`, `google-chrome`
 
 ---
