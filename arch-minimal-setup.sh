@@ -40,8 +40,8 @@ cd ..
 rm -rf yay-bin
 # CPU temperature / power management
 yay -S --needed --noconfirm auto-cpufreq
-# Google Chrome (official stable, from AUR)
-yay -S --needed --noconfirm google-chrome
+# Google Chrome (official stable, from AUR) + WebCatalog
+yay -S --needed --noconfirm google-chrome webcatalog-bin
 # 5.5 Auto-configure Chrome desktop entry (Gemini + minimize/maximize buttons)
 # Copy the system entry to the user dir, then inject flags into EVERY Exec line.
 mkdir -p /home/huzidua/.local/share/applications
