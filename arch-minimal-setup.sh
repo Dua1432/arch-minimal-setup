@@ -125,6 +125,9 @@ sudo alsactl store
 sudo systemctl enable alsa-restore.service 2>/dev/null || true
 # 9.7 GTK window buttons + Breeze theme
 sudo pacman -S --needed --noconfirm kde-gtk-config breeze-gtk noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu inter-font ttf-jetbrains-mono-nerd
+# 9.71 Yaru icons only (no theme)
+yay -S --needed --noconfirm yaru-icons-theme
+kwriteconfig6 --file kdeglobals --group Icons --key Theme Yaru-dark
 # 9.8 Chrome system titlebar
 pkill -TERM -f '^/opt/google/chrome/chrome --' 2>/dev/null || true
 sleep 2
