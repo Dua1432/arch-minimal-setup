@@ -18,9 +18,10 @@ sudo usermod -aG wheel huzidua
 # 3. FULL KDE Plasma 6 + core apps + Wayland portals + fuse2 + nano
 #    plasma group = complete desktop; discover + packagekit-qt6 = KDE app store
 #    (fixes theme/wallpaper downloads and missing-component hangs)
-sudo pacman -S --needed --noconfirm plasma plasma-desktop plasma-workspace kwin sddm discover packagekit-qt6 kate dolphin konsole gwenview okular partitionmanager xdg-desktop-portal xdg-desktop-portal-kde pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager plasma-nm plasma-pa breeze alacritty kitty blueman bluez bluez-utils git curl intel-ucode ufw base-devel fuse2 nano
+sudo pacman -S --needed --noconfirm --ignore plasma-bigscreen plasma plasma-desktop plasma-workspace kwin sddm discover packagekit-qt6 kate dolphin konsole gwenview okular partitionmanager xdg-desktop-portal xdg-desktop-portal-kde pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager plasma-nm plasma-pa breeze alacritty kitty blueman bluez bluez-utils git curl intel-ucode ufw base-devel fuse2 nano
 # Enable core services
 sudo systemctl enable sddm
+sudo mkdir -p /etc/sddm.conf.d && echo -e "[Theme]\nCurrent=breeze" | sudo tee /etc/sddm.conf.d/theme.conf
 sudo systemctl enable --now NetworkManager bluetooth
 # 3.5 Disable power-profiles-daemon BEFORE auto-cpufreq (they conflict)
 sudo systemctl stop power-profiles-daemon 2>/dev/null || true
@@ -93,14 +94,35 @@ EOF
 sudo chown -R huzidua:huzidua /home/huzidua/.config/kitty
 # 8. Intel graphics drivers + hardware acceleration (archinstall-style)
 sudo pacman -S --needed --noconfirm mesa vulkan-intel intel-media-driver libva-intel-driver libva-utils
-# 8.5 MPV: install + enable hardware decoding (use GPU, not CPU)
-sudo pacman -S --needed --noconfirm mpv
-mkdir -p /home/huzidua/.config/mpv
-cat << 'EOF' > /home/huzidua/.config/mpv/mpv.conf
-hwdec=auto
-vo=gpu
-EOF
-sudo chown -R huzidua:huzidua /home/huzidua/.config/mpv
+# 8.5 Omaview: Qt6 media player with hardware acceleration
+sudo pacman -S --needed --noconfirm git base-devel cmake wayland-protocols \
+qt6-base qt6-declarative qt6-multimedia qt6-multimedia-ffmpeg \
+qt6-svg qt6-wayland qt6-imageformats kimageformats \
+ffmpeg wl-clipboard pipewire wireplumber xdg-desktop-portal
+
+# Clone, build, and install Omaview
+cd /tmp
+rm -rf omaview
+HOST="github.com"
+USER="omacom"
+REPO="omaview"
+git clone "https://${HOST}/${USER}/${REPO}.git"
+cd omaview
+./bin/build
+cmake --install build --prefix ~/.local
+cd
+
+# Add ~/.local/bin to PATH (bashrc + environment.d for Wayland)
+grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+mkdir -p ~/.config/environment.d
+echo 'PATH=$HOME/.local/bin:$PATH' > ~/.config/environment.d/path.conf
+
+# Symlink for system-wide access and refresh KDE menu
+sudo ln -sf ~/.local/bin/omaview /usr/local/bin/omaview
+update-desktop-database ~/.local/share/applications
+
+# Cleanup build files
+rm -rf /tmp/omaview
 # 8.6 Make sure CPU microcode actually loads (GRUB systems only)
 if [ -d /boot/grub ]; then
 sudo grub-mkconfig -o /boot/grub/grub.cfg
@@ -123,11 +145,8 @@ amixer -c "$idx" sset 'Auto-Mute Mode' 'Disabled' 2>/dev/null || true
 done
 sudo alsactl store
 sudo systemctl enable alsa-restore.service 2>/dev/null || true
-# 9.7 GTK window buttons + Breeze theme
+# 9.7 GTK window buttons + Breeze theme + FONTS (fallback/emoji/CJK)
 sudo pacman -S --needed --noconfirm kde-gtk-config breeze-gtk noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu inter-font ttf-jetbrains-mono-nerd
-# 9.71 Yaru icons only (no theme)
-yay -S --needed --noconfirm yaru-icons-theme
-kwriteconfig6 --file kdeglobals --group Icons --key Theme Yaru-dark
 # 9.8 Chrome system titlebar
 pkill -TERM -f '^/opt/google/chrome/chrome --' 2>/dev/null || true
 sleep 2
