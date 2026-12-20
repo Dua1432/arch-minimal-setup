@@ -18,7 +18,7 @@ sudo usermod -aG wheel huzidua
 # 3. FULL KDE Plasma 6 + core apps + Wayland portals + fuse2 + nano
 #    plasma group = complete desktop; discover + packagekit-qt6 = KDE app store
 #    (fixes theme/wallpaper downloads and missing-component hangs)
-sudo pacman -S --needed --noconfirm --ignore plasma-bigscreen plasma plasma-desktop plasma-workspace kwin sddm discover packagekit-qt6 kate dolphin konsole gwenview okular partitionmanager xdg-desktop-portal xdg-desktop-portal-kde pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager plasma-nm plasma-pa breeze alacritty kitty blueman bluez bluez-utils git curl intel-ucode ufw base-devel fuse2 nano
+sudo pacman -S --needed --noconfirm $(pacman -Sgq plasma | grep -vE '^(plasma-bigscreen|baloo|discover|kdeconnect)$') plasma-desktop plasma-workspace kwin sddm kate dolphin konsole gwenview okular partitionmanager xdg-desktop-portal xdg-desktop-portal-kde pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager plasma-nm plasma-pa breeze alacritty kitty blueman bluez bluez-utils git curl intel-ucode ufw base-devel fuse2 nano
 # Enable core services
 sudo systemctl enable sddm
 sudo mkdir -p /etc/sddm.conf.d && echo -e "[Theme]\nCurrent=breeze" | sudo tee /etc/sddm.conf.d/theme.conf
@@ -111,28 +111,22 @@ qt6-base qt6-declarative qt6-multimedia qt6-multimedia-ffmpeg \
 qt6-svg qt6-wayland qt6-imageformats kimageformats \
 ffmpeg wl-clipboard pipewire wireplumber xdg-desktop-portal
 
-# Clone, build, and install Omaview
+# Clone, build, and install Omaview into ~/.local
 cd /tmp
 rm -rf omaview
-HOST="github.com"
-USER="omacom"
-REPO="omaview"
-git clone "https://${HOST}/${USER}/${REPO}.git"
+git clone https://github.com/omacom/omaview.git
 cd omaview
 ./bin/build
-cmake --install build --prefix ~/.local
-cd
+cmake --install build --prefix "$HOME/.local"
+cd ~
 
 # Add ~/.local/bin to PATH (bashrc + environment.d for Wayland)
-grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-mkdir -p ~/.config/environment.d
-echo 'PATH=$HOME/.local/bin:$PATH' > ~/.config/environment.d/path.conf
+grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
+mkdir -p "$HOME/.config/environment.d"
+echo 'PATH=$HOME/.local/bin:$PATH' > "$HOME/.config/environment.d/path.conf"
 
-# Symlink for system-wide access and refresh KDE menu
-sudo ln -sf ~/.local/bin/omaview /usr/local/bin/omaview
-update-desktop-database ~/.local/share/applications
-
-# Cleanup build files
+# Refresh KDE desktop menu & cleanup build files
+update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 rm -rf /tmp/omaview
 # 8.6 Make sure CPU microcode actually loads (GRUB systems only)
 if [ -d /boot/grub ]; then
@@ -206,6 +200,11 @@ fi
 fi
 sudo swapon /swapfile 2>/dev/null || true
 grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+# 13. Mask unwanted KDE user services (baloo file indexer + discover notifier)
+mkdir -p ~/.config/systemd/user
+ln -sf /dev/null ~/.config/systemd/user/kde-baloo.service
+ln -sf /dev/null ~/.config/systemd/user/kde-baloo-idle-monitor.service
+ln -sf /dev/null ~/.config/systemd/user/app-org.kde.discover.notifier@autostart.service
 echo "==========================================="
 echo " Setup complete. Rebooting in 5 seconds..."
 echo "==========================================="
