@@ -15,6 +15,8 @@ sudo visudo -c
 sudo pacman -Syu --noconfirm
 # 2. Add user to the wheel group
 sudo usermod -aG wheel huzidua
+# 2.5 Permanent IgnorePkg for debloated packages (Lock them BEFORE installation starts)
+sudo sed -i 's/^#*IgnorePkg.*/IgnorePkg = baloo discover kdeconnect plasma-bigscreen/' /etc/pacman.conf
 # 3. FULL KDE Plasma 6 + core apps + Wayland portals + fuse2 + nano
 #    plasma group = complete desktop; discover + packagekit-qt6 = KDE app store
 #    (fixes theme/wallpaper downloads and missing-component hangs)
