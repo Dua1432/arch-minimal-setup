@@ -45,11 +45,17 @@ rm -rf yay-bin
 yay -S --needed --noconfirm auto-cpufreq
 # Google Chrome (official stable, from AUR) + WebCatalog
 yay -S --needed --noconfirm google-chrome webcatalog-bin
-# 5.5 Auto-configure Chrome desktop entry (Gemini + minimize/maximize buttons)
-# Copy the system entry to the user dir, then inject flags into EVERY Exec line.
-mkdir -p /home/huzidua/.local/share/applications
-cp /usr/share/applications/google-chrome.desktop /home/huzidua/.local/share/applications/
-sed -i 's|^Exec=/usr/bin/google-chrome-stable |Exec=/usr/bin/google-chrome-stable --enable-features=Glic,GlicSidePanel,GeminiInChrome --ozone-platform-hint=auto |' /home/huzidua/.local/share/applications/google-chrome.desktop
+# 5.5 Chrome flags (single source: menu + terminal dono par apply) & auto-cpufreq
+mkdir -p /home/huzidua/.config
+cat << 'EOF' > /home/huzidua/.config/chrome-flags.conf
+--enable-features=Glic,GlicSidePanel,GeminiInChrome,VaapiVideoEncoder,VaapiIgnoreDriverChecks
+--enable-gpu-rasterization
+--enable-zero-copy
+--ignore-gpu-blocklist
+--ozone-platform-hint=auto
+EOF
+sudo chown huzidua:huzidua /home/huzidua/.config/chrome-flags.conf
+
 sudo tee /etc/auto-cpufreq.conf << 'EOF'
 [battery]
 governor = powersave
