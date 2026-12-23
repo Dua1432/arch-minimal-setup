@@ -136,9 +136,14 @@ echo 'PATH=$HOME/.local/bin:$PATH' > "$HOME/.config/environment.d/path.conf"
 # Refresh KDE desktop menu & cleanup build files
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 rm -rf /tmp/omaview
-# 8.6 Make sure CPU microcode actually loads (GRUB systems only)
+# 8.6 Microcode + permanent deep sleep (S3) — fixes lid-close suspend fail / heat
 if [ -d /boot/grub ]; then
-sudo grub-mkconfig -o /boot/grub/grub.cfg
+  # GRUB systems
+  grep -q 'mem_sleep_default=deep' /etc/default/grub || sudo sed -i 's/^\(GRUB_CMDLINE_LINUX_DEFAULT="[^"]*\)"/\1 mem_sleep_default=deep"/' /etc/default/grub
+  sudo grub-mkconfig -o /boot/grub/grub.cfg
+elif [ -d /boot/loader/entries ]; then
+  # systemd-boot systems (archinstall default — tumhara laptop)
+  sudo bash -c 'sed -i "/^options/{/mem_sleep_default/!s/$/ mem_sleep_default=deep/}" /boot/loader/entries/*.conf'
 fi
 # 9. Media codecs + latest Python (for TTS) + Telegram
 sudo pacman -S --needed --noconfirm python python-pip ffmpeg gst-plugins-bad gst-plugins-ugly gst-libav telegram-desktop
