@@ -163,6 +163,8 @@ amixer -c "$idx" sset 'Auto-Mute Mode' 'Disabled' 2>/dev/null || true
 done
 sudo alsactl store
 sudo systemctl enable alsa-restore.service 2>/dev/null || true
+# 9.65 Realtime audio scheduling (rtkit) + Wi-Fi regulatory db (boot warnings fix)
+sudo pacman -S --needed --noconfirm rtkit wireless-regdb
 # 9.7 GTK window buttons + Breeze theme + FONTS (fallback/emoji/CJK)
 sudo pacman -S --needed --noconfirm kde-gtk-config breeze-gtk noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-dejavu inter-font ttf-jetbrains-mono-nerd
 # 9.8 Chrome system titlebar
